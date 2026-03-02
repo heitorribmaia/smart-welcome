@@ -1,0 +1,482 @@
+{
+  "name": "DIA DA MULHER",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "n8nhmaia/messages-upsert",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e349785b-7847-4cd8-a87c-813b26242e37",
+      "name": "Webhook",
+      "webhookId": "97f095e6-c44b-4ed8-9b69-2b7f36aaebb1"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1u3EChDgvZJCkb1Iv2ffv5-zl2M0CXS20-HDNpeGRcG4",
+          "mode": "list",
+          "cachedResultName": "CLIENTES DIA DA MULHER",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u3EChDgvZJCkb1Iv2ffv5-zl2M0CXS20-HDNpeGRcG4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u3EChDgvZJCkb1Iv2ffv5-zl2M0CXS20-HDNpeGRcG4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "enviado",
+            "Número": "={{ $('Webhook').item.json.body.data.key.remoteJid }}"
+          },
+          "matchingColumns": [
+            "Número"
+          ],
+          "schema": [
+            {
+              "id": "Número",
+              "displayName": "Número",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1520,
+        80
+      ],
+      "id": "7df4b323-f0c9-4b78-b781-95612dbaed35",
+      "name": "ENVIADO",
+      "credentials": {
+        "googleApi": {
+          "id": "YVjbwXJtX8PelFcp",
+          "name": "Google Service Account account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Webhook').item.json.body.server_url }}/message/sendText/{{ $('Webhook').item.json.body.instance }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $('Webhook').item.json.body.apikey }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"number\": \"{{ $('Webhook').item.json.body.data.key.remoteJid }}\",\n  \"text\": \"Seja bem-vindo à Alexia Engels! 🌸  Somos uma loja especializada em flores, décor e presentes exclusivos, com criações personalizadas e foco na sua experiência. Funcionamento: Seg à Sab: 06h às 22h Dom: 08h às 18h.  Qual é a ocasião de hoje? Aqui, cada criação é pensada com cuidado para que a sua escolha represente exatamente a sua intenção.  Estamos felizes em ter você por aqui. Em seguida, um atendente vai te ajudar! 💐 Ou acesse o link do nosso catálogo 👇🏻 https://alexiaflores.com.br\",\n  \"linkPreview\": true\n}",
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1264,
+        80
+      ],
+      "id": "beca01de-eb5a-4689-8824-e76b4a338c40",
+      "name": "MENSAGEM"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "4070fb2b-501a-4194-ae75-02704abc2de0",
+              "leftValue": "={{ $json.Status }}",
+              "rightValue": "enviado",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1024,
+        96
+      ],
+      "id": "d1d0fdf8-344c-4f53-bf2f-0bfa5c0e6959",
+      "name": "STATUS"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1u3EChDgvZJCkb1Iv2ffv5-zl2M0CXS20-HDNpeGRcG4",
+          "mode": "list",
+          "cachedResultName": "CLIENTES DIA DA MULHER",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u3EChDgvZJCkb1Iv2ffv5-zl2M0CXS20-HDNpeGRcG4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u3EChDgvZJCkb1Iv2ffv5-zl2M0CXS20-HDNpeGRcG4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Número": "={{ $json.body.data.key.remoteJid }}"
+          },
+          "matchingColumns": [
+            "Número"
+          ],
+          "schema": [
+            {
+              "id": "Número",
+              "displayName": "Número",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        96
+      ],
+      "id": "4dcb674e-39d4-4f5a-bf68-cb88358a898d",
+      "name": "ADICIONAR NÚMERO",
+      "credentials": {
+        "googleApi": {
+          "id": "YVjbwXJtX8PelFcp",
+          "name": "Google Service Account account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1u3EChDgvZJCkb1Iv2ffv5-zl2M0CXS20-HDNpeGRcG4",
+          "mode": "list",
+          "cachedResultName": "CLIENTES DIA DA MULHER",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u3EChDgvZJCkb1Iv2ffv5-zl2M0CXS20-HDNpeGRcG4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u3EChDgvZJCkb1Iv2ffv5-zl2M0CXS20-HDNpeGRcG4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Número": "={{ $('Webhook').item.json.body.data.key.remoteJid }}",
+            "Status": "enviado"
+          },
+          "matchingColumns": [
+            "Número"
+          ],
+          "schema": [
+            {
+              "id": "Número",
+              "displayName": "Número",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        -128
+      ],
+      "id": "e46265e4-9189-4d92-96d0-3c28cde3502c",
+      "name": "ENVIADO VENDEDOR",
+      "credentials": {
+        "googleApi": {
+          "id": "YVjbwXJtX8PelFcp",
+          "name": "Google Service Account account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "87635c00-4b11-4f09-ab85-d9950649b509",
+              "leftValue": "={{ $json.body.data.key.fromMe }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        192,
+        0
+      ],
+      "id": "f413111d-a02e-46b9-be46-339a3153b56a",
+      "name": "MENSAGEM VENDEDOR"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1u3EChDgvZJCkb1Iv2ffv5-zl2M0CXS20-HDNpeGRcG4",
+          "mode": "list",
+          "cachedResultName": "CLIENTES DIA DA MULHER",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u3EChDgvZJCkb1Iv2ffv5-zl2M0CXS20-HDNpeGRcG4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u3EChDgvZJCkb1Iv2ffv5-zl2M0CXS20-HDNpeGRcG4/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Número",
+              "lookupValue": "={{ $json['Número'] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        816,
+        96
+      ],
+      "id": "b4b5074e-1222-4723-9f4a-a219204f5b91",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleApi": {
+          "id": "YVjbwXJtX8PelFcp",
+          "name": "Google Service Account account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 3
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        624,
+        96
+      ],
+      "id": "56c1d7d0-8393-41ab-93e4-7d8e206b3ef9",
+      "name": "Wait",
+      "webhookId": "da7ee78b-ad51-42f7-a95a-92e485024257"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "MENSAGEM VENDEDOR",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MENSAGEM": {
+      "main": [
+        [
+          {
+            "node": "ENVIADO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "STATUS": {
+      "main": [
+        [
+          {
+            "node": "MENSAGEM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ADICIONAR NÚMERO": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MENSAGEM VENDEDOR": {
+      "main": [
+        [
+          {
+            "node": "ENVIADO VENDEDOR",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ADICIONAR NÚMERO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "STATUS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "af1aa0d2-c5e3-4818-bac2-02b85b6b9bd7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "09a9534db0c0d5dc6b24b8f602e3a52dd27d3492c38ce78c5e080a75e20d732d"
+  },
+  "id": "P5okgiwBMosp1zTavYgFV",
+  "tags": []
+}
